@@ -1,0 +1,17 @@
+<% action_url = article.new_record? ? create_article_path : update_article_path(id: article.id) %>
+
+<form action="<%= action_url %>" method="get">
+  <div class="mb-3">
+    <label for="title" class="form-label">Title</label>
+    <input type="text" name="article[title]" id="title" value="<%= article.title %>" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+    <label for="body" class="form-label">Body</label>
+    <textarea name="article[body]" id="body" class="form-control" rows="5"><%= article.body %></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    <%= article.new_record? ? 'Create Article' : 'Update Article' %>
+  </button>
+</form>
